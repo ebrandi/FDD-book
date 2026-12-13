@@ -700,30 +700,6 @@ arrange themselves on the page.
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * Redistribution and use in source and binary forms, with or
- * without modification, are permitted provided that the
- * following conditions are met:
- * 1. Redistributions of source code must retain the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer.
- * 2. Redistributions in binary form must reproduce the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer in the documentation and/or other materials
- *    provided with the distribution.
- *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHORS ``AS IS'' AND ANY
- * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
- * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
- * PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
- * AUTHORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
- * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
- * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
 #include <sys/cdefs.h>
@@ -894,7 +870,7 @@ licence-harvesting tool once relied on; `style(9)` no longer asks
 for the dash in new code. The first significant lines are one or
 more `Copyright` lines. After the copyright lines comes
 `SPDX-License-Identifier:` followed by the SPDX licence code,
-such as `BSD-2-Clause`. Then, optionally, the licence text.
+such as `BSD-2-Clause`.
 
 #### Function Declarations and Definitions
 
@@ -1205,8 +1181,7 @@ this as a quick self-check before moving on to Section 3.
   `driver.c`.
 - Missing or incorrect copyright header. The header opens with
   `/*`, the copyright lines come first, the SPDX identifier
-  follows them, and the licence text matches one of the project's
-  accepted licences.
+  follows them, and the SPDX identifier is `BSD-2-Clause`.
 - Spaces instead of tabs. `style(9)` is explicit about tabs, and
   the style checker will flag space indentation immediately.
 - Missing parentheses on `return` expressions. A recurring small
@@ -1275,10 +1250,9 @@ submission sails through the licensing check.
 
 ### What Licences FreeBSD Accepts
 
-The FreeBSD Project prefers, as a default, the two-clause BSD
-licence, often written as BSD-2-Clause. This is the permissive
-licence that most of FreeBSD itself ships under, and it is the
-default recommendation for new code. BSD-2-Clause allows
+New FreeBSD code is licensed under the two-clause BSD licence,
+written as BSD-2-Clause. This is the permissive licence that
+most of FreeBSD itself ships under. BSD-2-Clause allows
 redistribution in source and binary form, with or without
 modification, as long as the copyright notice and the licence
 text are preserved. It imposes no requirement on downstream users
@@ -1286,26 +1260,10 @@ to distribute their source, no requirement for compatibility
 notices, and no patent grant clause that might complicate
 commercial use.
 
-The three-clause BSD licence, BSD-3-Clause, is also accepted. It
-adds one clause prohibiting the use of the author's name in
-endorsements. Some older FreeBSD code uses this form, and it is
-equivalent for most practical purposes.
-
-A few other permissive licences appear in the tree for specific
-files contributed under them historically. The MIT-style licences
-and the ISC licence both appear in places. The Beerware licence,
-a whimsical permissive licence introduced by Poul-Henning Kamp,
-also appears in a few files such as `/usr/src/sys/dev/led/led.c`.
-These licences are compatible with FreeBSD's overall licensing
-scheme and are accepted when they accompany specific code
-contributed under them.
-
-For a new driver that you are writing yourself, the right default
-is BSD-2-Clause. Unless you have a specific reason to use a
-different licence, use BSD-2-Clause. It is the licence your
-reviewers will expect, and any deviation from it will trigger a
-conversation you probably do not want to have on a first
-submission.
+Some older files in the tree carry other permissive licences
+(BSD-3-Clause, MIT-style, ISC, and the Beerware licence in
+`/usr/src/sys/dev/led/led.c`). Those are historical. Your driver
+is BSD-2-Clause.
 
 ### What Licences FreeBSD Does Not Accept
 
@@ -1355,30 +1313,6 @@ through a complete header and examine every part.
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * Redistribution and use in source and binary forms, with or
- * without modification, are permitted provided that the
- * following conditions are met:
- * 1. Redistributions of source code must retain the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer.
- * 2. Redistributions in binary form must reproduce the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer in the documentation and/or other materials
- *    provided with the distribution.
- *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHORS ``AS IS'' AND ANY
- * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
- * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
- * PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
- * AUTHORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
- * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
- * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 ```
 
@@ -1393,10 +1327,7 @@ Immediately after the opening come the copyright lines, then the
 SPDX-License-Identifier line. SPDX is a standardised vocabulary
 for describing licences in machine-readable form. The line names
 the licence the file is under in a form that cannot be
-misinterpreted. Use `BSD-2-Clause` for a two-clause BSD licence,
-`BSD-3-Clause` for a three-clause BSD licence. For other licences,
-consult the SPDX identifier list at `https://spdx.org/licenses/`.
-Do not invent identifiers. Note the order: `style(9)` says to
+misinterpreted. The identifier is `BSD-2-Clause`. Note the order: `style(9)` says to
 write the copyright lines before the SPDX identifier. Older files
 have it the other way around; new code should not.
 
@@ -1412,12 +1343,6 @@ multiple authors. When you add a copyright line, add it at the
 bottom of the existing list, not at the top. Do not delete
 anyone else's copyright line. The existing attributions are
 legally significant.
-
-The licence text itself follows. The text reproduced above is the
-standard BSD-2-Clause text. Do not modify it. The wording is
-legally specific, and changing it, even in a way that seems
-clearer, may make the licence legally distinct from what the
-project accepts.
 
 Finally, there is a blank line after the closing `*/`, before the
 code begins. This blank line is a convention in the tree and is
@@ -1472,8 +1397,6 @@ the original copyright line and add your own as a separate line:
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * [licence text]
  */
 ```
 
@@ -1546,16 +1469,15 @@ If you are retrofitting a driver you have already written but
 never prepared for submission, you will need to add the proper
 header to each file. The steps are:
 
-1. Decide on the licence. For a new driver, use BSD-2-Clause.
+1. The licence is BSD-2-Clause.
 2. Write the copyright line with your name, email, and the year
    of first creation.
 3. Write the SPDX identifier line after the copyright line.
-4. Paste in the standard BSD-2-Clause licence text.
-5. Verify that the opening is `/*` and the file starts in
+4. Verify that the opening is `/*` and the file starts in
    column 1.
-6. Verify that there is a single blank line after the closing
+5. Verify that there is a single blank line after the closing
    `*/`.
-7. Repeat for each file: the `.c` files, the `.h` files, the
+6. Repeat for each file: the `.c` files, the `.h` files, the
    manual page (where the licence appears as `.\"` style
    comments rather than `/*` style), and any other files that
    contain substantial content.
@@ -1583,12 +1505,10 @@ the shape is right from the start.
 ### Wrapping Up Section 3
 
 Licensing is one of the places where getting it right up front
-saves enormous amounts of time. The FreeBSD Project accepts
-BSD-2-Clause, BSD-3-Clause, and a few other permissive licences
-for historical files. New contributions should default to
+saves enormous amounts of time. New contributions are
 BSD-2-Clause. The copyright header uses a specific form, opening
 with `/*`, followed by one or more copyright lines, followed by
-an SPDX identifier, followed by the standard licence text. Code
+an SPDX identifier. Code
 derived from other projects carries its original licence
 obligations forward, and derivative work must preserve the
 original attributions. Code you did not write yourself requires
@@ -3615,9 +3535,8 @@ Steps:
    Use `.\"` as the opening in the manual page.
 4. Add your name and email to the Copyright line.
 5. Include the SPDX-License-Identifier line, after the Copyright
-   line, with the appropriate licence, typically `BSD-2-Clause`.
-6. Include the standard licence text.
-7. Verify that the file starts in column 1 with the `/*` or
+   line, `BSD-2-Clause`.
+6. Verify that the file starts in column 1 with the `/*` or
    `.\"` opening.
 
 Success criterion: every file has a correctly-formatted header

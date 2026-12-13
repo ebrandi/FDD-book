@@ -222,30 +222,6 @@ FreeBSD 项目是一个围绕三个主要子项目组织的长期社区：src、
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * Redistribution and use in source and binary forms, with or
- * without modification, are permitted provided that the
- * following conditions are met:
- * 1. Redistributions of source code must retain the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer.
- * 2. Redistributions in binary form must reproduce the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer in the documentation and/or other materials
- *    provided with the distribution.
- *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHORS ``AS IS'' AND ANY
- * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
- * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
- * PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
- * AUTHORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
- * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
- * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
 #include <sys/cdefs.h>
@@ -366,7 +342,7 @@ SRCS+=	bus_if.h device_if.h pci_if.h
 
 #### 版权头部形式
 
-版权头部是一个从第 1 列开始、以普通 `/*` 开头的多行注释。较旧的文件以 `/*-` 开头，那个破折号曾是许可证收集工具依赖的标记；`style(9)` 已不再要求新代码使用它。头部最先的重要行是一或多行 `Copyright`。版权行之后是 `SPDX-License-Identifier:` 后跟 SPDX 许可证代码，如 `BSD-2-Clause`。然后是可选的许可证文本。
+版权头部是一个从第 1 列开始、以普通 `/*` 开头的多行注释。较旧的文件以 `/*-` 开头，那个破折号曾是许可证收集工具依赖的标记；`style(9)` 已不再要求新代码使用它。头部最先的重要行是一或多行 `Copyright`。版权行之后是 `SPDX-License-Identifier:` 后跟 SPDX 许可证代码，如 `BSD-2-Clause`。
 
 #### 函数声明和定义
 
@@ -578,7 +554,7 @@ mandoc -Tlint /usr/src/share/man/man4/mydev.4
 
 - 文件位置错误。驱动程序存在于 `/usr/src/sys/dev/<driver>/`，而非 `/usr/src/sys/` 顶部。模块 Makefile 存在于 `/usr/src/sys/modules/<driver>/`。手册页存在于 `/usr/src/share/man/man4/`。
 - 文件名与驱动程序不匹配。如果驱动程序是 `mydev`，主要源文件是 `mydev.c`，而非 `main.c` 或 `driver.c`。
-- 缺少或错误的版权头部。头部以 `/*` 开头，版权行在最前，SPDX 标识符紧随其后，许可证文本与项目接受的许可证之一匹配。
+- 缺少或错误的版权头部。头部以 `/*` 开头，版权行在最前，SPDX 标识符紧随其后，SPDX 标识符为 `BSD-2-Clause`。
 - 使用空格而非制表符。`style(9)` 明确要求制表符，风格检查器将立即标记空格缩进。
 - `return` 表达式缺少括号。一个反复出现的小错误，风格检查器会捕捉。
 - 变量声明和代码之间缺少空行。另一个小约定，风格检查器会捕捉。
@@ -608,13 +584,9 @@ mandoc -Tlint /usr/src/share/man/man4/mydev.4
 
 ### FreeBSD 接受什么许可证
 
-FreeBSD 项目作为默认偏好两条款 BSD 许可证，通常写作 BSD-2-Clause。这是 FreeBSD 本身大部分使用的宽松许可证，是新代码的默认推荐。BSD-2-Clause 允许以源代码和二进制形式重新分发，无论是否修改，只要保留版权声明和许可证文本。它不对下游用户施加分发源代码的要求，不要求兼容性声明，也没有可能使商业使用复杂化的专利授权条款。
+FreeBSD 的新代码采用两条款 BSD 许可证，写作 BSD-2-Clause。这是 FreeBSD 本身大部分使用的宽松许可证。BSD-2-Clause 允许以源代码和二进制形式重新分发，无论是否修改，只要保留版权声明和许可证文本。它不对下游用户施加分发源代码的要求，不要求兼容性声明，也没有可能使商业使用复杂化的专利授权条款。
 
-三条款 BSD 许可证 BSD-3-Clause 也被接受。它添加了一条禁止在背书中使用作者姓名的条款。一些较旧的 FreeBSD 代码使用此形式，在大多数实际用途上等效。
-
-源代码树中还有少数其他宽松许可证用于历史原因贡献的特定文件。MIT 风格许可证和 ISC 许可证在某些地方出现。由 Poul-Henning Kamp 引入的 Beerware 许可证，一个诙谐的宽松许可证，也出现在少数文件中，如 `/usr/src/sys/dev/led/led.c`。这些许可证与 FreeBSD 的整体许可方案兼容，并在它们伴随的特定代码被接受。
-
-对于您正在自己编写的新驱动程序，正确的默认选择是 BSD-2-Clause。除非您有特定理由使用不同的许可证，否则使用 BSD-2-Clause。这是您的审查者期望的许可证，任何偏离都会触发您在首次提交时可能不想进行的对话。
+源代码树中一些较旧的文件带有其他宽松许可证（BSD-3-Clause、MIT 风格、ISC，以及 `/usr/src/sys/dev/led/led.c` 中的 Beerware）。这些是历史遗留。您的驱动程序是 BSD-2-Clause。
 
 ### FreeBSD 不接受什么许可证
 
@@ -638,42 +610,16 @@ FreeBSD 项目作为默认偏好两条款 BSD 许可证，通常写作 BSD-2-Cla
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * Redistribution and use in source and binary forms, with or
- * without modification, are permitted provided that the
- * following conditions are met:
- * 1. Redistributions of source code must retain the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer.
- * 2. Redistributions in binary form must reproduce the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer in the documentation and/or other materials
- *    provided with the distribution.
- *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHORS ``AS IS'' AND ANY
- * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
- * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
- * PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
- * AUTHORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
- * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
- * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 ```
 
 开头是从第 1 列开始的普通 `/*`。您在源代码树中许多文件的顶部仍会看到 `/*-`：那个破折号曾是自动许可证收集脚本的标记，`style(9)` 多年来一直要求它。当前的 `style(9)` 已取消这一要求，因此新代码以 `/*` 开头，并依靠 SPDX 行来标识许可证。
 
-紧接着开头的是版权行，然后是 SPDX-License-Identifier 行。SPDX 是用于以机器可读形式描述许可证的标准化词汇。该行以一种无法被误解的形式告诉收集器文件使用什么许可证。两条款 BSD 许可证使用 `BSD-2-Clause`，三条款 BSD 许可证使用 `BSD-3-Clause`。对于其他许可证，请查阅 `https://spdx.org/licenses/` 的 SPDX 标识符列表。不要发明标识符。注意顺序：`style(9)` 规定版权行写在 SPDX 标识符之前。较旧的文件顺序相反；新代码不应如此。
+紧接着开头的是版权行，然后是 SPDX-License-Identifier 行。SPDX 是用于以机器可读形式描述许可证的标准化词汇。该行以一种无法被误解的形式告诉收集器文件使用什么许可证。标识符是 `BSD-2-Clause`。注意顺序：`style(9)` 规定版权行写在 SPDX 标识符之前。较旧的文件顺序相反；新代码不应如此。
 
 版权行命名年份和版权持有人。使用您的完整法定姓名，或您雇主的姓名（如果您是在雇佣下贡献工作），后跟一个足够稳定的电子邮件地址，以便多年后仍能联系到您。如果您作为个人贡献，请使用您的个人电子邮件而非一次性地址。
 
 如果文件有多个作者，可能存在多个版权行。当您添加版权行时，添加到现有列表的底部，而非顶部。不要删除任何其他人的版权行。现有归属具有法律意义。
-
-许可证文本本身紧随其后。上面复制的文本是标准的 BSD-2-Clause 文本。不要修改它。措辞具有法律特定性，更改它，即使以看起来更清晰的方式，也可能使许可证在法律上与项目接受的不同。
 
 最后，在闭合 `*/` 之后、代码开始之前有一空行。此空行是源代码树的约定，在 `style(9)` 中有说明。其目的是视觉上的。
 
@@ -702,8 +648,6 @@ FreeBSD 项目作为默认偏好两条款 BSD 许可证，通常写作 BSD-2-Cla
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * [licence text]
  */
 ```
 
@@ -736,13 +680,12 @@ FreeBSD 项目作为默认偏好两条款 BSD 许可证，通常写作 BSD-2-Cla
 
 如果您正在改装您已编写但从未准备提交的驱动程序，您需要向每个文件添加正确的头部。步骤如下：
 
-1. 确定许可证。对于新驱动程序，使用 BSD-2-Clause。
+1. 许可证是 BSD-2-Clause。
 2. 用您的姓名、电子邮件和首次创建年份写版权行。
 3. 在版权行之后写 SPDX 标识符行。
-4. 粘贴标准 BSD-2-Clause 许可证文本。
-5. 验证开头是第 1 列的 `/*`。
-6. 验证闭合 `*/` 后有一空行。
-7. 对每个文件重复：`.c` 文件、`.h` 文件、手册页（其中许可证以 `.\"` 风格注释而非 `/*` 风格出现），以及任何其他包含实质内容的文件。
+4. 验证开头是第 1 列的 `/*`。
+5. 验证闭合 `*/` 后有一空行。
+6. 对每个文件重复：`.c` 文件、`.h` 文件、手册页（其中许可证以 `.\"` 风格注释而非 `/*` 风格出现），以及任何其他包含实质内容的文件。
 
 对于 Makefile，如前所述，琐碎文件传统上省略许可证头部。第 2 节中显示的模块 Makefile 足够琐碎不需要头部。
 
@@ -754,7 +697,7 @@ FreeBSD 项目作为默认偏好两条款 BSD 许可证，通常写作 BSD-2-Cla
 
 ### 第 3 节小结
 
-许可是在一开始就正确处理就能节省大量时间的地方之一。FreeBSD 项目接受 BSD-2-Clause、BSD-3-Clause 和少数其他用于历史文件的宽松许可证。新贡献应默认 BSD-2-Clause。版权头部使用特定形式，以 `/*` 开头，后跟一或多条版权行，后跟 SPDX 标识符，然后是标准许可证文本。从其他项目衍生的代码携带其原始许可证义务向前传递，衍生作品必须保留原始归属。您未自己编写的代码需要作者的许可和归属。
+许可是在一开始就正确处理就能节省大量时间的地方之一。新贡献采用 BSD-2-Clause。版权头部使用特定形式，以 `/*` 开头，后跟一或多条版权行，后跟 SPDX 标识符。从其他项目衍生的代码携带其原始许可证义务向前传递，衍生作品必须保留原始归属。您未自己编写的代码需要作者的许可和归属。
 
 处理好法律方面，我们可以转向手册页。源代码树中的每个驱动程序都附带手册页，编写一个好的手册页是首次贡献者最常低估努力的地方之一。第 4 节演练约定并提供一个您可以改编的模板。
 
@@ -1973,9 +1916,8 @@ FreeBSD 有大约一年一次主要版本的发布周期，点版本发布在更
 2. 对于每个文件，检查现有头部。如果缺失或畸形，用已知良好的模板替换它。
 3. 在 `.c` 和 `.h` 文件中使用 `/*` 作为头部开头。在手册页中使用 `.\"` 作为开头。
 4. 将您的姓名和电子邮件添加到版权行。
-5. 在版权行之后包含 SPDX-License-Identifier 行，带有适当许可证，通常为 `BSD-2-Clause`。
-6. 包含标准许可证文本。
-7. 验证文件以 `/*` 或 `.\"` 开头从第 1 列开始。
+5. 在版权行之后包含 SPDX-License-Identifier 行，`BSD-2-Clause`。
+6. 验证文件以 `/*` 或 `.\"` 开头从第 1 列开始。
 
 成功标准：每个文件有正确格式的头部，匹配已在源代码树中文件的约定。
 
