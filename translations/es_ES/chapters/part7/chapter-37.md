@@ -221,30 +221,6 @@ A modo de orientación, aquí tienes la estructura mínima de `mydev.c`. No est�
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * Redistribution and use in source and binary forms, with or
- * without modification, are permitted provided that the
- * following conditions are met:
- * 1. Redistributions of source code must retain the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer.
- * 2. Redistributions in binary form must reproduce the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer in the documentation and/or other materials
- *    provided with the distribution.
- *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHORS ``AS IS'' AND ANY
- * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
- * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
- * PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
- * AUTHORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
- * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
- * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
 #include <sys/cdefs.h>
@@ -365,7 +341,7 @@ La indentación usa tabuladores reales, con una tabulación de 8 columnas. Los n
 
 #### Forma de la cabecera de copyright
 
-La cabecera de copyright es un comentario multilínea que comienza en la columna 1 con un `/*` normal. Los archivos más antiguos abren con `/*-`, un marcador del que dependía en su día una herramienta de recopilación de licencias; `style(9)` ya no pide el guion en el código nuevo. Las primeras líneas significativas son una o más líneas de `Copyright`. Después de las líneas de copyright viene `SPDX-License-Identifier:` seguido del código de licencia SPDX, como `BSD-2-Clause`. Después, opcionalmente, el texto de la licencia.
+La cabecera de copyright es un comentario multilínea que comienza en la columna 1 con un `/*` normal. Los archivos más antiguos abren con `/*-`, un marcador del que dependía en su día una herramienta de recopilación de licencias; `style(9)` ya no pide el guion en el código nuevo. Las primeras líneas significativas son una o más líneas de `Copyright`. Después de las líneas de copyright viene `SPDX-License-Identifier:` seguido del código de licencia SPDX, como `BSD-2-Clause`.
 
 #### Declaraciones y definiciones de funciones
 
@@ -648,8 +624,7 @@ como una rápida comprobación propia antes de pasar a la sección 3.
   `driver.c`.
 - Cabecera de copyright ausente o incorrecta. La cabecera abre con
   `/*`, las líneas de copyright van primero, el identificador SPDX
-  las sigue, y el texto de licencia corresponde a una de las
-  licencias aceptadas por el proyecto.
+  las sigue, y el identificador SPDX es `BSD-2-Clause`.
 - Espacios en lugar de tabulaciones. `style(9)` es explícito respecto
   a las tabulaciones, y el verificador de estilo marcará la
   indentación con espacios de inmediato.
@@ -720,36 +695,18 @@ para que tu envío supere sin problemas la verificación de licencias.
 
 ### Qué licencias acepta FreeBSD
 
-El proyecto FreeBSD prefiere, como opción predeterminada, la licencia
-BSD de dos cláusulas, que se escribe habitualmente como BSD-2-Clause.
-Es la licencia permisiva bajo la que se distribuye la mayor parte del
-propio FreeBSD, y es la recomendación predeterminada para el código
-nuevo. BSD-2-Clause permite la redistribución en forma de código fuente
+El código nuevo de FreeBSD se licencia bajo la licencia BSD de dos
+cláusulas, escrita como BSD-2-Clause. Es la licencia permisiva bajo la
+que se distribuye la mayor parte del propio FreeBSD. BSD-2-Clause permite la redistribución en forma de código fuente
 y binario, con o sin modificaciones, siempre que se conserven el aviso
 de copyright y el texto de la licencia. No impone ningún requisito a
 los usuarios finales de distribuir su código fuente, ninguna exigencia
 de avisos de compatibilidad, y ninguna cláusula de concesión de
 patentes que pueda complicar el uso comercial.
 
-La licencia BSD de tres cláusulas, BSD-3-Clause, también es aceptada.
-Añade una cláusula que prohíbe el uso del nombre del autor en avales
-o respaldos. Parte del código más antiguo de FreeBSD usa esta forma,
-y es equivalente para la mayoría de los propósitos prácticos.
-
-Unas pocas licencias permisivas más aparecen en el árbol para archivos
-concretos que fueron contribuidos bajo ellas históricamente. Las
-licencias de estilo MIT y la licencia ISC aparecen en algunos lugares.
-La licencia Beerware, una licencia permisiva extravagante introducida
-por Poul-Henning Kamp, también aparece en algunos archivos como
-`/usr/src/sys/dev/led/led.c`. Estas licencias son compatibles con el
-esquema general de licencias de FreeBSD y se aceptan cuando acompañan
-a código concreto contribuido bajo ellas.
-
-Para un driver nuevo que escribas tú mismo, el valor predeterminado
-correcto es BSD-2-Clause. A menos que tengas una razón concreta para
-usar una licencia diferente, usa BSD-2-Clause. Es la licencia que
-esperarán tus revisores, y cualquier desviación de ella provocará una
-conversación que probablemente no quieres tener en un primer envío.
+Algunos archivos más antiguos del árbol llevan otras licencias permisivas
+(BSD-3-Clause, estilo MIT, ISC, y la licencia Beerware en
+`/usr/src/sys/dev/led/led.c`). Son históricas. Tu driver es BSD-2-Clause.
 
 ### Qué licencias no acepta FreeBSD
 
@@ -775,42 +732,16 @@ La cabecera de copyright que aparece al principio de cada archivo fuente del ár
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * Redistribution and use in source and binary forms, with or
- * without modification, are permitted provided that the
- * following conditions are met:
- * 1. Redistributions of source code must retain the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer.
- * 2. Redistributions in binary form must reproduce the above
- *    copyright notice, this list of conditions and the following
- *    disclaimer in the documentation and/or other materials
- *    provided with the distribution.
- *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHORS ``AS IS'' AND ANY
- * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
- * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
- * PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
- * AUTHORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
- * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
- * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 ```
 
 La apertura es un `/*` normal en la columna 1. Todavía verás `/*-` al principio de muchos archivos del árbol: el guion era un marcador para un script automatizado de recopilación de licencias, y durante años `style(9)` lo exigió. El `style(9)` actual ha eliminado ese requisito, así que el código nuevo abre la cabecera con `/*` y se apoya en la línea SPDX para identificar la licencia.
 
-Inmediatamente después de la apertura vienen las líneas de copyright, y a continuación la línea SPDX-License-Identifier. SPDX es un vocabulario estandarizado para describir licencias en forma legible por máquinas. Esta línea indica bajo qué licencia está el archivo, y lo hace de una forma que no puede interpretarse erróneamente. Usa `BSD-2-Clause` para una licencia BSD de dos cláusulas y `BSD-3-Clause` para una de tres cláusulas. Para otras licencias, consulta la lista de identificadores SPDX en `https://spdx.org/licenses/`. No inventes identificadores. Fíjate en el orden: `style(9)` indica que las líneas de copyright se escriben antes del identificador SPDX. Los archivos más antiguos lo tienen al revés; el código nuevo no debe hacerlo.
+Inmediatamente después de la apertura vienen las líneas de copyright, y a continuación la línea SPDX-License-Identifier. SPDX es un vocabulario estandarizado para describir licencias en forma legible por máquinas. Esta línea indica bajo qué licencia está el archivo, y lo hace de una forma que no puede interpretarse erróneamente. El identificador es `BSD-2-Clause`. Fíjate en el orden: `style(9)` indica que las líneas de copyright se escriben antes del identificador SPDX. Los archivos más antiguos lo tienen al revés; el código nuevo no debe hacerlo.
 
 La línea de copyright indica el año y el titular de los derechos de autor. Usa tu nombre legal completo, o el nombre de tu empleador si estás contribuyendo trabajo realizado en el marco de una relación laboral, seguido de una dirección de correo electrónico lo suficientemente estable como para que puedan localizarte años después. Si contribuyes como particular, usa tu correo personal en lugar de una dirección temporal.
 
 Pueden aparecer varias líneas de copyright si el archivo ha tenido varios autores. Cuando añadas una línea de copyright, agrégala al final de la lista existente, no al principio. No elimines la línea de copyright de nadie. Las atribuciones existentes tienen relevancia legal.
-
-El propio texto de la licencia sigue a continuación. El texto reproducido arriba es el texto estándar de BSD-2-Clause. No lo modifiques. El redactado es jurídicamente específico, y cambiarlo, aunque el resultado parezca más claro, puede hacer que la licencia sea legalmente distinta de lo que el proyecto acepta.
 
 Por último, hay una línea en blanco después del cierre `*/`, antes de que comience el código. Esta línea en blanco es una convención del árbol y aparece mencionada en `style(9)`. Su propósito es puramente visual.
 
@@ -839,8 +770,6 @@ La convención del árbol para las obras derivadas es conservar la línea de cop
  * Copyright (c) 2026 Your Name <you@example.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
- *
- * [licence text]
  */
 ```
 
@@ -873,13 +802,12 @@ Si eres empleado de una empresa y contribuyes trabajo realizado en el marco de e
 
 Si estás adaptando un driver que ya has escrito pero que nunca preparaste para su envío, tendrás que añadir la cabecera adecuada a cada archivo. Los pasos son:
 
-1. Decide la licencia. Para un nuevo driver, usa BSD-2-Clause.
+1. La licencia es BSD-2-Clause.
 2. Escribe la línea de copyright con tu nombre, correo electrónico y el año de la primera creación.
 3. Escribe la línea del identificador SPDX después de la línea de copyright.
-4. Pega el texto estándar de la licencia BSD-2-Clause.
-5. Verifica que la apertura sea `/*` y que el archivo empiece en la columna 1.
-6. Verifica que haya una sola línea en blanco después del cierre `*/`.
-7. Repite el proceso para cada archivo: los archivos `.c`, los archivos `.h`, la página de manual (donde la licencia aparece como comentarios estilo `.\"` en lugar del estilo `/*`) y cualquier otro archivo que contenga contenido sustancial.
+4. Verifica que la apertura sea `/*` y que el archivo empiece en la columna 1.
+5. Verifica que haya una sola línea en blanco después del cierre `*/`.
+6. Repite el proceso para cada archivo: los archivos `.c`, los archivos `.h`, la página de manual (donde la licencia aparece como comentarios estilo `.\"` en lugar del estilo `/*`) y cualquier otro archivo que contenga contenido sustancial.
 
 En el caso del Makefile, como se indicó anteriormente, la cabecera de licencia se omite convencionalmente en los archivos triviales. El Makefile del módulo que se mostró en la sección 2 es suficientemente trivial como para que no sea necesaria ninguna cabecera.
 
@@ -891,7 +819,7 @@ Adquiere un pequeño hábito: cuando abras un nuevo archivo fuente, pega una cab
 
 ### Cerrando la sección 3
 
-La gestión de licencias es uno de los aspectos en los que hacerlo bien desde el principio ahorra una cantidad enorme de tiempo. El proyecto FreeBSD acepta BSD-2-Clause, BSD-3-Clause y algunas otras licencias permisivas para archivos históricos. Las nuevas contribuciones deben usar BSD-2-Clause por defecto. La cabecera de copyright tiene una forma específica: abre con `/*`, seguida de una o más líneas de copyright, seguidas de un identificador SPDX, seguido del texto estándar de la licencia. El código derivado de otros proyectos mantiene sus obligaciones de licencia originales, y las obras derivadas deben conservar las atribuciones originales. El código que no has escrito tú requiere el permiso y la atribución del autor.
+La gestión de licencias es uno de los aspectos en los que hacerlo bien desde el principio ahorra una cantidad enorme de tiempo. Las nuevas contribuciones son BSD-2-Clause. La cabecera de copyright tiene una forma específica: abre con `/*`, seguida de una o más líneas de copyright, seguidas de un identificador SPDX. El código derivado de otros proyectos mantiene sus obligaciones de licencia originales, y las obras derivadas deben conservar las atribuciones originales. El código que no has escrito tú requiere el permiso y la atribución del autor.
 
 Con el aspecto legal resuelto, podemos pasar a la página de manual. Cada driver del árbol se acompaña de una página de manual, y escribir una buena es uno de los puntos donde los colaboradores por primera vez subestiman con más frecuencia el esfuerzo necesario. La sección 4 recorre las convenciones y proporciona una plantilla que puedes adaptar.
 
@@ -2260,10 +2188,8 @@ Pasos:
 3. Usa `/*` como apertura de la cabecera en los archivos `.c` y `.h`.
    Usa `.\"` como apertura en la página de manual.
 4. Añade tu nombre y dirección de correo electrónico en la línea de Copyright.
-5. Incluye la línea `SPDX-License-Identifier` con la licencia apropiada,
-   normalmente `BSD-2-Clause`, después de la línea de Copyright.
-6. Incluye el texto de licencia estándar.
-7. Verifica que el archivo comienza en la columna 1 con la apertura `/*` o
+5. Incluye la línea `SPDX-License-Identifier` `BSD-2-Clause`, después de la línea de Copyright.
+6. Verifica que el archivo comienza en la columna 1 con la apertura `/*` o
    `.\"`.
 
 Criterio de éxito: todos los archivos tienen una cabecera correctamente formateada
